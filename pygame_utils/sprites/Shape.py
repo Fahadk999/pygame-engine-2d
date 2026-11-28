@@ -1,17 +1,16 @@
 import pygame
 from pygame_utils.physics.RigidBody import RigidBody
-
 # later make controler indep of shape class
-
 class Shape:                                                                       # RigibBodyBool 
     def __init__ (self, x, y, width, height, color=pygame.Color("red"), isCircle=False, RB=False):
         self.x, self.y = float(x), float(y)
         self.isCircle = isCircle
+        self.velY = 0
         self.color = color
         self.width, self.height = width, height
         self.surface = pygame.Surface((width, height), pygame.SRCALPHA)
         self.rect = self.surface.get_rect(center=(self.x, self.y))
-        self.speed = 100
+        self.speed = 1000
         self.rigidBody = RigidBody(self.x, self.y) if RB else None
 
         # Player controller for wasd
@@ -41,8 +40,10 @@ class Shape:                                                                    
         # Make sure dt/1000 when using aka its seconds not ms
         if self.playerCtrler:
             self.Contoller(dt)
-        if self.rigidBody != None:
-            self.rect.centery = self.rigidBody.Update(dt)
+        self.velY += 10
+        self.y += self.velY * dt
+        # if self.rigidBody != None:
+            # self.rect.centery += self.rigidBody.GetVelocity(self.y, dt)
 
     def Contoller (self, dt):
         keys = pygame.key.get_pressed()

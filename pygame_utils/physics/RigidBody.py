@@ -6,10 +6,16 @@ class RigidBody:
         self.x = x
         self.y = y
         self.mass = 1
+        self.velY = 0
+        # add velY to self.y exponentially accelerate
+        # until hits max sheight-self.height
+        # now to calculate velY??
+        # a = gravity, v 
         self.gravity = 10
         # accenleration
 
-    def Update (self, dt) -> float:
+    # return velocity 
+    def GetVelocity (self, y, dt) -> float:
         # fix this shi
-        self.y += self.gravity * self.mass * dt
-        return self.y
+        self.velY += y + self.gravity * dt
+        return self.velY
