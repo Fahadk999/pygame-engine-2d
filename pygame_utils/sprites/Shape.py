@@ -6,12 +6,13 @@ class Shape:                                                                    
         self.x, self.y = float(x), float(y)
         self.isCircle = isCircle
         self.velY = 0
+        self.mass = 1
         self.color = color
         self.width, self.height = width, height
         self.surface = pygame.Surface((width, height), pygame.SRCALPHA)
         self.rect = self.surface.get_rect(center=(self.x, self.y))
         self.speed = 1000
-        self.rigidBody = RigidBody(self.x, self.y) if RB else None
+        self.rigidBody = RigidBody(self.mass) if RB else None
 
         # Player controller for wasd
         self.playerCtrler = False
@@ -33,6 +34,10 @@ class Shape:                                                                    
     def Rectangle (cls, x, y, width, height, color=pygame.Color("red"), RB=False):
         return cls(x, y, width, height, color, isCircle=False, RB=RB)
 
+    @classmethod
+    def Square (cls, x, y, sideLength, color=pygame.Color("red"), RB=False):
+        return cls(x, y, sideLength, sideLength, color, isCircle=False, RB=RB)
+
     def Draw (self, screen):
         screen.blit(self.surface, self.rect)
 
@@ -40,10 +45,10 @@ class Shape:                                                                    
         # Make sure dt/1000 when using aka its seconds not ms
         if self.playerCtrler:
             self.Contoller(dt)
-        self.velY += 10
-        self.y += self.velY * dt
-        # if self.rigidBody != None:
-            # self.rect.centery += self.rigidBody.GetVelocity(self.y, dt)
+        if self.rigidBody != None:
+            self.y = self.rigidBody.GetLinearVelocityY(self.y, dt)
+
+        self.rect.center = (round(self.x), round(self.y))
 
     def Contoller (self, dt):
         keys = pygame.key.get_pressed()
@@ -59,5 +64,8 @@ class Shape:                                                                    
 
         self.x += dx * self.speed * dt
         self.y += dy * self.speed * dt
-        
+
         self.rect.center = (round(self.x), round(self.y))
+    
+    def CollideRect (self, other):
+        return self.rect.colliderect(other.rect)

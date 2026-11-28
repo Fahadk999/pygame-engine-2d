@@ -10,11 +10,13 @@ clock = pygame.time.Clock()
 running = True
 x, y = swidth//2, sheight//2
 circle = Shape.Circle(x-100, 40, 5, RB=True)
+square = Shape.Square(x-100, 40, 5, RB=True)
 floor = Shape.Rectangle(x, swidth, swidth, 150, pygame.Color("blue"))
 circle.playerCtrler = True
 
 while running:
     events = pygame.event.get()
+    dt = clock.tick(60) / 1000
 
     for event in events:
         if event.type == pygame.QUIT:
@@ -22,12 +24,14 @@ while running:
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running = False
 
-    dt = clock.tick(60) / 1000
+    if not square.CollideRect(floor):
+        square.Update(dt)
     circle.Update(dt)
-    # floor.Update(dt)
     screen.fill(pygame.Color("cyan"))
     circle.Draw(screen)
     floor.Draw(screen)
+    square.Draw(screen)
+
     pygame.display.flip()
 
 pygame.quit()
