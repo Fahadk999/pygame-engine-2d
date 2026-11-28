@@ -9,8 +9,8 @@ screen = pygame.display.set_mode((swidth, sheight), pygame.NOFRAME)
 clock = pygame.time.Clock()
 running = True
 x, y = swidth//2, sheight//2
-circle = Shape.Circle(x-100, 40, 5, RB=True, mass=3)
-square = Shape.Square(x-100, 40, 5, RB=True, mass=2)
+circle = Shape.Circle(x-100, 40, 10, RB=True, mass=3)
+square = Shape.Square(x-30, 40, 10, RB=True, mass=2)
 floor = Shape.Rectangle(x, swidth, swidth, 150, pygame.Color("blue"))
 circle.playerCtrler = True
 
