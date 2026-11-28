@@ -2,11 +2,11 @@ import pygame
 from pygame_utils.physics.RigidBody import RigidBody
 # later make controler indep of shape class
 class Shape:                                                                       # RigibBodyBool 
-    def __init__ (self, x, y, width, height, color=pygame.Color("red"), isCircle=False, RB=False):
+    def __init__ (self, x, y, width, height, color=pygame.Color("red"), isCircle=False, RB=False, mass=1):
         self.x, self.y = float(x), float(y)
         self.isCircle = isCircle
         self.velY = 0
-        self.mass = 1
+        self.mass = mass
         self.color = color
         self.width, self.height = width, height
         self.surface = pygame.Surface((width, height), pygame.SRCALPHA)
@@ -26,17 +26,17 @@ class Shape:                                                                    
             self.surface.fill(self.color)
 
     @classmethod
-    def Circle (cls, x, y, radius, color=pygame.Color("red"), RB=False):
+    def Circle (cls, x, y, radius, color=pygame.Color("red"), RB=False, mass=1):
         diameter = radius*2
-        return cls(x, y, diameter, diameter, color, isCircle=True, RB=RB)
+        return cls(x, y, diameter, diameter, color, isCircle=True, RB=RB, mass=mass)
 
     @classmethod
-    def Rectangle (cls, x, y, width, height, color=pygame.Color("red"), RB=False):
-        return cls(x, y, width, height, color, isCircle=False, RB=RB)
+    def Rectangle (cls, x, y, width, height, color=pygame.Color("red"), RB=False, mass=1):
+        return cls(x, y, width, height, color, isCircle=False, RB=RB, mass=mass)
 
     @classmethod
-    def Square (cls, x, y, sideLength, color=pygame.Color("red"), RB=False):
-        return cls(x, y, sideLength, sideLength, color, isCircle=False, RB=RB)
+    def Square (cls, x, y, sideLength, color=pygame.Color("red"), RB=False, mass=1):
+        return cls(x, y, sideLength, sideLength, color, isCircle=False, RB=RB, mass=mass)
 
     def Draw (self, screen):
         screen.blit(self.surface, self.rect)
