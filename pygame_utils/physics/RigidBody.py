@@ -13,10 +13,12 @@ class RigidBody:
 
     # Euler Integration
     def GetLinearVelocityY (self, y, dt) -> float:
-        # fix this shi
         self.velY += self.gravity * dt * self.mass
         y += self.velY * dt
         return y
+
+    def GetLinearVelocityX (self, x, dt) -> float:
+        pass
     # same for air resistance
 
     def ElasticCollision (self, other):
