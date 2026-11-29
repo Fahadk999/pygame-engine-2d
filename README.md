@@ -20,7 +20,7 @@ _not added yet_
 _Not required but use `uv` as package manger_
 
 ### How to Run using `uv`
-In terminal run `uv run --active python -m example.sprite_example`
+In terminal run `uv run --active python -m example.sprite_example`.\
 **Imp:** After `example.` write name of file without extension.
 
 ### Current Working Features With Examples
