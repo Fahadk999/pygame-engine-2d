@@ -8,13 +8,13 @@ class RigidBody:
         self.mass = mass
         # until hits max sheight-self.height
         # a = gravity, v 
-        self.gravity = 9.81
+        self.gravity = 981
         # accenleration
 
     # Euler Integration
     def GetLinearVelocityY (self, y, dt) -> float:
         # fix this shi
-        self.velY += self.gravity * dt
+        self.velY += self.gravity * dt 
         y += self.velY * dt
         return y
     # same for air resistance
