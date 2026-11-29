@@ -11,7 +11,7 @@ running = True
 x, y = swidth//2, sheight//2
 circle = Shape.Circle(x-100, 40, 10, RB=True, mass=3)
 square = Shape.Square(x-30, 40, 10, RB=True, mass=2)
-floor = Shape.Rectangle(x, swidth, swidth, 150, pygame.Color("blue"))
+floor = Shape.Rectangle(x, swidth, swidth, 150, pygame.Color("blue"), RB=True, mass=1000)
 circle.playerCtrler = True
 
 while running:
@@ -24,9 +24,9 @@ while running:
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running = False
 
-    if not square.CollideRect(floor):
+    if not square.ElasticCollision(floor):
         square.Update(dt)
-    if not circle.CollideRect(floor):
+    if not circle.ElasticCollision(floor):
         circle.Update(dt)
     screen.fill(pygame.Color("cyan"))
     circle.Draw(screen)

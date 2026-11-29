@@ -5,14 +5,12 @@ class Shape:                                                                    
     def __init__ (self, x, y, width, height, color=pygame.Color("red"), isCircle=False, RB=False, mass=1):
         self.x, self.y = float(x), float(y)
         self.isCircle = isCircle
-        self.velY = 0
-        self.mass = mass
         self.color = color
         self.width, self.height = width, height
         self.surface = pygame.Surface((width, height), pygame.SRCALPHA)
         self.rect = self.surface.get_rect(center=(self.x, self.y))
         self.speed = 1000
-        self.rigidBody = RigidBody(self.mass) if RB else None
+        self.rigidBody = RigidBody(mass) if RB else None
 
         # Player controller for wasd
         self.playerCtrler = False
@@ -45,7 +43,7 @@ class Shape:                                                                    
         # Make sure dt/1000 when using aka its seconds not ms
         if self.playerCtrler:
             self.Contoller(dt)
-        if self.rigidBody != None:
+        if self.rigidBody is not None:
             self.y = self.rigidBody.GetLinearVelocityY(self.y, dt)
 
         self.rect.center = (round(self.x), round(self.y))
@@ -53,13 +51,13 @@ class Shape:                                                                    
     def Contoller (self, dt):
         keys = pygame.key.get_pressed()
         dx, dy = 0, 0
-        if (keys[pygame.K_UP] or  keys[pygame.K_w]):
+        if (keys[pygame.K_UP] or keys[pygame.K_w]):
             dy = -1
-        if (keys[pygame.K_DOWN] or  keys[pygame.K_s]):
+        if (keys[pygame.K_DOWN] or keys[pygame.K_s]):
             dy = 1
-        if (keys[pygame.K_LEFT] or  keys[pygame.K_a]):
+        if (keys[pygame.K_LEFT] or keys[pygame.K_a]):
             dx = -1
-        if (keys[pygame.K_RIGHT] or  keys[pygame.K_d]):
+        if (keys[pygame.K_RIGHT] or keys[pygame.K_d]):
             dx = 1
 
         self.x += dx * self.speed * dt
@@ -69,3 +67,8 @@ class Shape:                                                                    
     
     def CollideRect (self, other):
         return self.rect.colliderect(other.rect)
+
+    def ElasticCollision (self, other):
+        if self.CollideRect(other):
+            self.rigidBody.ElasticCollision(other)
+
