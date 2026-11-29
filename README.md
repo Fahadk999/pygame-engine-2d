@@ -19,12 +19,17 @@ _not added yet_
 ### Recommended
 _Not required but use `uv` as package manger_
 
+### How to Run using `uv`
+In terminal run `uv run --active python -m example._example-py file-without-extention_`
+
 ### Current Working Features With Examples
 **Examples are found in the examples direcotry**
 1. Button 
     - Animated button not yet implementd.
 2. Text
 3. Image
+4. Sprite
+5. Sprite Physics
 
 ### Licence
 Do what ever you want with this project.
@@ -33,8 +38,10 @@ Do what ever you want with this project.
 - [x] Button
 - [x] Text
 - [x] Image Loading
+- [x] Sprites (Square/Rectange/Circle)
+- [x] Rigid Body Falling
 - [ ] Sprite Animation
 - [ ] Animated Button
-- [ ] Rigib Body
+- [ ] Rigib Body Complete
 - [ ] Collision handling
 - [ ] Camera System
