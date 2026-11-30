@@ -24,10 +24,10 @@ while running:
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running = False
 
-    square.ElasticCollision(floor)
+    # square.ElasticCollision(floor)
     circle.ElasticCollision(floor)
     circle.Update(dt)
-    square.Update(dt)
+    # square.Update(dt)
     floor.Update(dt)
 
     screen.fill(pygame.Color("cyan"))

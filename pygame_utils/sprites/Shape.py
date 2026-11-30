@@ -65,27 +65,13 @@ class Shape:                                                                    
 
         self.rect.center = (round(self.x), round(self.y))
     
-#     def CollideRect(self, other):
-#         return self.rect.colliderect(other.rect)
-# 
-#     def ElasticCollision(self, other):
-#         if not self.CollideRect(other):
-#             return
-#         if self.rigidBody is None:
-#             return
-# 
-#         other_rb = other.rigidBody
-# 
-#         # Push self above floor if falling downward into it
-#         if self.rigidBody.velY > 0 and self.rect.bottom > other.rect.top:
-#             self.rect.bottom = other.rect.top
-#             self.y = self.rect.centery
-# 
-#         if other_rb is None or other_rb.isStatic:
-#             self.rigidBody.velY = -abs(self.rigidBody.velY)
-#         else:
-#             total_mass = self.rigidBody.mass + other_rb.mass
-#             v1, v2 = self.rigidBody.velY, other_rb.velY
-#             m1, m2 = self.rigidBody.mass, other_rb.mass
-#             self.rigidBody.velY = ((m1 - m2) * v1 + 2 * m2 * v2) / total_mass
-#             other_rb.velY = ((m2 - m1) * v2 + 2 * m1 * v1) / total_mass
+    def CollideRect(self, other):
+        return self.rect.colliderect(other.rect)
+ 
+    def ElasticCollision(self, other):
+        if not self.CollideRect(other):
+            return
+        if self.rigidBody is None:
+            return
+        self.rigidBody.ElasticCollision(self.rect, other)
+         

@@ -8,7 +8,7 @@ class RigidBody:
         self.mass = mass
         # until hits max sheight-self.height
         # a = gravity, v 
-        self.gravity = 981
+        self.gravity = 1581
         # self.drag = 0.0005
         self.isStatic = isStatic
         # accenleration
@@ -25,15 +25,18 @@ class RigidBody:
         return 0
     # same for air resistance
 
-    def ElasticCollision (self, other):
-        # snap to ground when vle approaces 0
+    def ElasticCollision (self, selfRect, other):
         otherRB = other.rigidBody
+        if self.velY > 0 and selfRect.bottom > other.rect.top:
+            selfRect.bottom = other.rect.top
+            self.y = selfRect.centery
+
         if otherRB is not None and not otherRB.isStatic:
+            v1, v2 = self.velY, otherRB.velY
+            m1, m2 = self.mass, otherRB.mass
             totalMass = otherRB.mass + self.mass
-            newVelY1 = ((self.mass - otherRB.mass)*self.velY + (2*otherRB.mass*otherRB.velY))/ totalMass
-            newVelY2 = ((otherRB.mass - self.mass)*otherRB.velY + (2*self.mass*self.velY))/ totalMass
-            self.velY = newVelY1
-            otherRB.velY = newVelY2
+            self.velY = ((m1 - m2)*v1 + (2*m2*v2))/ totalMass
+            otherRB.velY = ((m2 - m1)*v2 + (2*m1*v1))/ totalMass
         else:
             self.velY = -self.velY
 
