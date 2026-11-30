@@ -9,9 +9,9 @@ screen = pygame.display.set_mode((swidth, sheight), pygame.NOFRAME)
 clock = pygame.time.Clock()
 running = True
 x, y = swidth//2, sheight//2
-circle = Shape.Circle(x-100, 40, 10, RB=True, mass=3)
-square = Shape.Square(x-30, 40, 10, RB=True, mass=2)
-floor = Shape.Rectangle(x, swidth, swidth, 150, pygame.Color("blue"), RB=True, mass=1000)
+circle = Shape.Circle(x-100, 40, 10, RB=True, mass=30)
+square = Shape.Square(x-30, 40, 10, RB=True, mass=20)
+floor = Shape.Rectangle(x, swidth, swidth, 150, pygame.Color("blue"), RB=True, mass=1000, isStatic=True)
 circle.playerCtrler = True
 
 while running:
@@ -24,10 +24,11 @@ while running:
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running = False
 
-    square.ElasticCollision(floor):
-    circle.ElasticCollision(floor):
+    square.ElasticCollision(floor)
+    circle.ElasticCollision(floor)
     circle.Update(dt)
     square.Update(dt)
+    floor.Update(dt)
 
     screen.fill(pygame.Color("cyan"))
     circle.Draw(screen)
